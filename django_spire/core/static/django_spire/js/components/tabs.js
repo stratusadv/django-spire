@@ -96,15 +96,22 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
+            const proxies = [];
+
             for (const node of pane.querySelectorAll('[data-glue-address]')) {
                 const proxy = window.Glue?.from?.(node);
 
                 if (proxy && proxy._record?.owner?.path == null) {
-                    proxy.$dispose?.();
+                    proxies.push(proxy);
                 }
             }
 
+            window.Alpine?.destroyTree?.(pane);
             pane.innerHTML = '';
+
+            for (const proxy of proxies) {
+                proxy.$dispose?.();
+            }
         },
 
         async invalidateTab(tabId = null) {
