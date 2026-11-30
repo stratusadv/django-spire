@@ -14,11 +14,24 @@ document.addEventListener('alpine:init', () => {
         setUp(event) {
             this.dialogClasses = event.detail.dialogClasses || '';
             this.eventData = event.detail.eventData;
-            const contentElement = document.getElementById(
-                event.detail.renderToBody ? 'baseDispatchModalBody' : 'baseDispatchModalContent'
-            );
+            const modalContent = document.getElementById('baseDispatchModalContent');
 
             this.removeContentScope?.();
+
+            let contentElement;
+            if (event.detail.renderToBody) {
+                let bodyElement = document.getElementById('baseDispatchModalBody');
+                if (!bodyElement || modalContent.children.length !== 1) {
+                    bodyElement = document.createElement('div');
+                    bodyElement.id = 'baseDispatchModalBody';
+                    bodyElement.className = 'modal-body';
+                    modalContent.replaceChildren(bodyElement);
+                }
+                contentElement = bodyElement;
+            } else {
+                contentElement = modalContent;
+            }
+
             contentElement.innerHTML = event.detail.htmlContent;
 
             window.Glue?.registerComponentsFromDom(contentElement);

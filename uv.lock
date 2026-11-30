@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -949,6 +949,20 @@ dependencies = [
     { name = "tzdata" },
 ]
 
+[package.optional-dependencies]
+documentation = [
+    { name = "markdown-exec", extra = ["ansi"] },
+    { name = "mkdocs" },
+    { name = "mkdocs-gen-files" },
+    { name = "mkdocs-include-markdown-plugin" },
+    { name = "mkdocs-literate-nav" },
+    { name = "mkdocs-material" },
+    { name = "mkdocs-section-index" },
+    { name = "mkdocs-table-reader-plugin" },
+    { name = "mkdocstrings-python" },
+    { name = "openpyxl" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "build" },
@@ -997,8 +1011,18 @@ requires-dist = [
     { name = "docutils", specifier = "==0.23" },
     { name = "faker", specifier = "==40.38.0" },
     { name = "libsass", specifier = "==0.23.0" },
+    { name = "markdown-exec", extras = ["ansi"], marker = "extra == 'documentation'" },
     { name = "markitdown", extras = ["docx", "pdf"], specifier = "==0.1.9" },
     { name = "marko", specifier = "==2.2.4" },
+    { name = "mkdocs", marker = "extra == 'documentation'" },
+    { name = "mkdocs-gen-files", marker = "extra == 'documentation'" },
+    { name = "mkdocs-include-markdown-plugin", marker = "extra == 'documentation'" },
+    { name = "mkdocs-literate-nav", marker = "extra == 'documentation'" },
+    { name = "mkdocs-material", marker = "extra == 'documentation'" },
+    { name = "mkdocs-section-index", marker = "extra == 'documentation'" },
+    { name = "mkdocs-table-reader-plugin", marker = "extra == 'documentation'" },
+    { name = "mkdocstrings-python", marker = "extra == 'documentation'" },
+    { name = "openpyxl", marker = "extra == 'documentation'" },
     { name = "paramiko", specifier = "==5.1.0" },
     { name = "pillow", specifier = "==11.2.1" },
     { name = "psycopg2", specifier = "==2.9.12" },

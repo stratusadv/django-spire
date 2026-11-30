@@ -1,0 +1,2 @@
+{% url 'task:page:detail' pk=item.pk as task_url %}
+{% include 'django_spire/dropdown/model_crud_actions_dropdown.html' with view_url=task_url %}
