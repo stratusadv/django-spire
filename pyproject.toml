@@ -71,7 +71,18 @@ dependencies = [
 [project.optional-dependencies]
 production = []
 development = []
-documentation = []
+documentation = [
+    "mkdocs",
+    "markdown-exec[ansi]",
+    "mkdocs-include-markdown-plugin",
+    "mkdocs-material",
+    "mkdocs-table-reader-plugin",
+    "mkdocstrings-python",
+    "mkdocs-gen-files",
+    "mkdocs-literate-nav",
+    "mkdocs-section-index",
+    "openpyxl"
+]
 
 [dependency-groups]
 dev = [

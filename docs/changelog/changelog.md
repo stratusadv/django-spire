@@ -107,7 +107,7 @@
 - The single-select search field takes `include_empty` and `empty_label`, as
   the plain select does: an empty choice listed first, which clears a field
   that isn't required, such as a filter's "All accounts":
-  `{% include 'django_spire/glue/form/field/choice/search_field.html' with glue_field='component.filters.account' include_empty=True empty_label='All accounts' %}`.
+  `{ include 'django_spire/glue/form/field/choice/search_field.html' with glue_field='component.filters.account' include_empty=True empty_label='All accounts' }`.
 - The single-select dropdown moved to
   `django_spire/widget/search_and_select_widget.html` and takes a `source`, as
   the multi-select does, with `placeholder` and `search_placeholder`. The Glue
