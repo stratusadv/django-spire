@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.8.0 - November 27, 2026
+## v1.8.0 - November 30, 2026
 
 ### Added
 
@@ -50,6 +50,20 @@
 - **`Spire.date.addDays(isoDate, days)`:** a date input's `YYYY-MM-DD` value moved by a number
   of days, across months and years, and back for a negative number, counted in UTC so daylight
   saving changes never shift the day (`Spire.date.addDays('2026-12-20', 15)` is `'2027-01-04'`).
+- **Select `x_choices` override and `title_modal_content.html` footer block.**
+  `django_spire/glue/form/widget/select_widget.html` accepts an optional `x_choices`
+  Alpine expression (defaulting to `field?.choices`), and
+  `django_spire/modal/content/title_modal_content.html` exposes an optional
+  `{% block modal_footer %}`.
+
+### Fixed
+
+- **Tab pane teardown order in `tabs.js`.** `disposePane()` now calls
+  `Alpine.destroyTree(pane)` and clears the pane DOM before disposing Glue proxies so
+  reactive expressions don't read disposed proxies during teardown.
+- **Modal `renderToBody` reset in `dispatch_modal.js`.** Restores
+  `#baseDispatchModalBody` inside `#baseDispatchModalContent` when a `renderToBody`
+  modal opens after a full-content modal previously replaced the content container.
 
 ### Deprecated
 
