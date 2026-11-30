@@ -319,9 +319,8 @@ class MemberListComponent(ModelCrudScrollComponent):
 
 For a ⋮ menu in place of the buttons, include `model_crud_actions_dropdown.html` in the row. Its Edit and Delete call `editItem()` and `deleteItem()`, so it works with modals and pages, and it shows each one by `can_edit` and `can_delete`:
 
-```django
-{% url 'task:page:detail' pk=item.pk as task_url %}
-{% include 'django_spire/dropdown/model_crud_actions_dropdown.html' with view_url=task_url %}
+```html
+--8<-- "docs/app_guides/components/templates/scroll_crud_actions_dropdown.html"
 ```
 
 `view_url` adds a View link, and `delete_label` renames Delete, such as `delete_label='Remove'`.

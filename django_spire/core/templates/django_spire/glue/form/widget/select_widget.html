@@ -1,24 +1,32 @@
 {% extends "django_spire/glue/form/widget/widget.html" %}
 {% load django_glue %}
 
+{% comment %}
+x_choices: optional Alpine expression for the choice list, defaulting to field?.choices.
+{% endcomment %}
+
 {% block widget_content %}
     <select
         x-data="{
             init() {
                 const applyDefaultChoice = () => {
-                    if (value == null && !{% if include_empty %}true{% else %}false{% endif %} && (field?.choices || []).length) {
-                        value = field.choices[0].value
+                    if (value == null && !{% if include_empty %}true{% else %}false{% endif %} && this.selectChoices.length) {
+                        value = this.selectChoices[0].value
                     }
                 };
 
                 applyDefaultChoice();
-                $watch(() => (field?.choices || []).length, applyDefaultChoice)
-            }
+                $watch(() => this.selectChoices.length, applyDefaultChoice)
+            },
+
+            get selectChoices() {
+                return {{ x_choices|default:'field?.choices' }} || []
+            },
         }"
         {% include 'django_spire/glue/form/widget/attributes/input_attributes.html' with form_class_type='select' %}
     >
         {% if include_empty %}<option value="">{{ empty_label|default:"Select ..." }}</option>{% endif %}
-        <template x-for="choice in field?.choices || []" :key="choice.value">
+        <template x-for="choice in selectChoices" :key="choice.value">
             <option
                 :value="choice.value"
                 :selected="choice.value == value"
