@@ -1,8 +1,11 @@
 from __future__ import annotations
 
-import pytest
+import sys
+from unittest.mock import patch
+
 from django import forms
 from django.template import Context, Template, TemplateSyntaxError
+from django.template.backends.django import get_template_tag_modules
 from django.test import SimpleTestCase
 
 from django_spire.core.components import FormComponent
@@ -90,11 +93,19 @@ class GlueFormPathTestCase(SimpleTestCase):
         assert path[:4] == 'time'
 
     def test_rejects_invalid_tag_syntax(self) -> None:
-        with pytest.raises(TemplateSyntaxError):
+        with self.assertRaises(TemplateSyntaxError):
             Template("{% load django_spire_glue %}{% glue_form_path %}")
 
-        with pytest.raises(TemplateSyntaxError):
+        with self.assertRaises(TemplateSyntaxError):
             Template("{% load django_spire_glue %}{% glue_form_path 'a' into b %}")
+
+    def test_templatetag_discovery_loads_without_pytest_or_test_modules(self) -> None:
+        with patch.dict(sys.modules, {'pytest': None}):
+            discovered = list(get_template_tag_modules())
+
+        discovered_paths = [full_path for _, full_path in discovered]
+        assert not any('.tests.' in path for path in discovered_paths)
+        assert 'django_spire.core.templatetags.django_spire_glue' in discovered_paths
 
     def test_form_template_exposes_form_path_under_object_name(self) -> None:
         template = Template(
