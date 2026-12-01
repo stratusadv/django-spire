@@ -10,6 +10,7 @@ from django.utils import timezone
 from django_spire.auth.user.tests.factories import create_user
 from django_spire.conf import settings
 from django_spire.core.tests.test_cases import BaseTestCase
+from django_spire.metric.domain.statistic.interval import local_day_start
 from django_spire.metric.domain.statistic.models import StatisticValue
 from django_spire.metric.domain.statistic.tests.factories import (
     create_test_domain,
@@ -85,20 +86,24 @@ class StatisticPageViewTestCase(BaseTestCase):
         self.statistic = create_test_statistic(group=self.group)
 
     def test_detail_view(self):
+        midday = local_day_start(timezone.localdate()) + timedelta(hours=12)
         self.statistic.services.processor.add_value(
             reference='/home/',
             value=1,
             sub_domain=self.sub_domain,
-            value_timestamp=timezone.now() - timedelta(hours=2),
+            value_timestamp=midday - timedelta(hours=2),
         )
         self.statistic.services.processor.add_value(
-            reference='/home/', value=2, sub_domain=self.sub_domain
+            reference='/home/',
+            value=2,
+            sub_domain=self.sub_domain,
+            value_timestamp=midday,
         )
         self.statistic.services.processor.add_value(
             reference='/home/',
             value=3,
             sub_domain=self.sub_domain,
-            value_timestamp=timezone.now() - timedelta(hours=5),
+            value_timestamp=midday - timedelta(hours=5),
         )
         response = self.client.get(
             path=reverse(
@@ -114,12 +119,13 @@ class StatisticPageViewTestCase(BaseTestCase):
         assert [value.value for value in values] == [Decimal(2), Decimal(1), Decimal(3)]
 
     def test_detail_view_caps_values(self):
+        midday = local_day_start(timezone.localdate()) + timedelta(hours=12)
         for index in range(150):
             self.statistic.services.processor.add_value(
                 reference='/home/',
                 value=Decimal(index),
                 sub_domain=self.sub_domain,
-                value_timestamp=timezone.now() - timedelta(seconds=index),
+                value_timestamp=midday - timedelta(seconds=index),
             )
         response = self.client.get(
             path=reverse(
