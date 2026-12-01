@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.8.1 - December 1, 2026
+
+### Fixed
+
+- **Production `InvalidTemplateLibrary` crash when `pytest` is not installed.**
+  Moved `django_spire/core/templatetags/tests/` to `django_spire/core/tests/test_templatetags/`
+  and replaced `pytest.raises` in `test_django_spire_glue.py` with `self.assertRaises` so
+  Django's template-tag loader no longer imports test modules (or dev-only `pytest`) when
+  initializing the template engine in production.
+
 ## v1.8.0 - November 30, 2026
 
 ### Added
