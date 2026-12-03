@@ -8,9 +8,15 @@
             {% include 'django_spire/metric/visual/form/widget/reference_input_widget.html' with glue_field='glue_form.$fields.reference' %}
             <datalist id="reference-datalist">
                 {% for choice in reference_choices %}
-                    <option value="{{ choice }}"></option>
+                    <option value="{{ choice }}">pick me!!</option>
                 {% endfor %}
             </datalist>
+            <small class="text-muted d-block">
+                Pattern matched against statistic values. % matches any run of characters.<br>
+                Examples: <code>abc%</code> starts with abc,
+                <code>%abc</code> ends with abc,
+                <code>%abc%</code> contains abc.
+            </small>
         </div>
 
         <div class="col-md-6">
