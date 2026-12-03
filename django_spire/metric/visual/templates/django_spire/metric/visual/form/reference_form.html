@@ -8,7 +8,7 @@
             {% include 'django_spire/metric/visual/form/widget/reference_input_widget.html' with glue_field='glue_form.$fields.reference' %}
             <datalist id="reference-datalist">
                 {% for choice in reference_choices %}
-                    <option value="{{ choice }}">pick me!!</option>
+                    <option value="{{ choice }}"></option>
                 {% endfor %}
             </datalist>
             <small class="text-muted d-block ms-2">
