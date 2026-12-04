@@ -11,6 +11,15 @@
                     <option value="{{ choice }}"></option>
                 {% endfor %}
             </datalist>
+            <small class="text-muted d-block ms-2">
+                Pattern matched against statistic values. <code>%</code> matches any run of characters.<br>
+                Examples:<br>
+                <ul class="list-dash ps-4">
+                    <li> <code>text%</code> matches references that start with "<code>text</code>", including <code>text_to_flipbook</code>, <code>text_to_graphic_novel</code>, and <code>text_to_image</code>.</li>
+                    <li> <code>%beatsync</code> matches references that end with "<code>beatsync</code>", including <code>audio_scenes_to_beatsync</code>, <code>audio_to_beatsync</code>, and <code>boogie_to_beatsync</code>.</li>
+                    <li> <code>%to%</code> matches references that contain "<code>to</code>", which includes all six formulas.</li>
+                </ul>
+            </small>
         </div>
 
         <div class="col-md-6">
