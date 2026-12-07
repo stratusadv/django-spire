@@ -11,6 +11,21 @@
                     <option value="{{ choice }}"></option>
                 {% endfor %}
             </datalist>
+            <small class="text-muted d-block ms-2">
+                Pattern matched against statistic values. <code>%</code> matches any run of characters.<br>
+                Examples:<br>
+                <ul class="list-dash ps-4">
+                    <li><code>sales%</code> matches references that start with "<code>sales</code>", including <code>sales_online</code>
+                        and <code>sales_retail</code>.
+                    </li>
+                    <li><code>%error</code> matches references that end with "<code>error</code>", including <code>api_request_error</code>
+                        and <code>payment_error</code>.
+                    </li>
+                    <li><code>%report%</code> matches any references that contain "<code>report</code>", including
+                        <code>report_weekly_email</code>, <code>daily_report_sent</code>, and <code>quarterly_financial_report</code>.
+                    </li>
+                </ul>
+            </small>
         </div>
 
         <div class="col-md-6">

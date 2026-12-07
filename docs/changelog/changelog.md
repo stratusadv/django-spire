@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **`VisualModelForm.statistic_choices()` labels lead with the domain.** Labels read
+  `{domain} > {sub_domain_name} > {group} > {statistic}` (was `{group} > {statistic}`), sorted by
+  domain, then group, then statistic name.
+
+### Added
+
+- **Usage note on the metric visual reference field.** `django_spire/metric/visual/form/reference_form.html` explains `%` wildcard matching against
+  statistic values with leading-, trailing-, and contains-match examples.
+
 ## v1.8.1 - December 1, 2026
 
 ### Fixed

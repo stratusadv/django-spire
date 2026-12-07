@@ -52,12 +52,13 @@ class VisualModelForm(forms.ModelForm):
     def statistic_choices(self) -> list[dict]:
         statistics = (
             domain_models.Statistic.objects.not_deleted()
-            .select_related('group')
-            .order_by('group__name')
+            .select_related('group__domain')
+            .order_by('group__domain__name', 'group__name', 'name')
         )
 
         return [
-            {'value': statistic.id, 'label': f'{statistic.group.name} > {statistic.name}'}
+            {'value': statistic.id,
+             'label': f'{statistic.group.domain.name} > {statistic.group.domain.sub_domain_name} > {statistic.group.name} > {statistic.name}'}
             for statistic in statistics
         ]
 
@@ -94,7 +95,7 @@ class VisualConditionModelForm(forms.ModelForm):
         tolerance = cleaned_data.get('tolerance')
 
         if operator == VisualConditionOperatorChoices.BETWEEN and (
-            tolerance is None or tolerance == 0
+                tolerance is None or tolerance == 0
         ):
             self.add_error('tolerance', 'Tolerance is required for "At or Near Target".')
 
@@ -137,9 +138,9 @@ class VisualReferenceModelForm(forms.ModelForm):
         statistic = self.instance.visual.statistic if self.instance.visual_id else None
 
         if (
-            statistic
-            and statistic.values.exists()
-            and not statistic.values.for_reference_pattern(pattern).exists()
+                statistic
+                and statistic.values.exists()
+                and not statistic.values.for_reference_pattern(pattern).exists()
         ):
             self.add_error(
                 'reference',
