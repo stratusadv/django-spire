@@ -42,6 +42,7 @@
             x-show="showDropdown"
             class="shadow border rounded-2 position-absolute w-100 list-group bg-body"
             :style="dropdownStyle"
+            @scroll.passive="onDropdownScroll($event)"
         >
             <div class="p-2 border-bottom bg-body">
                 <input
@@ -81,14 +82,29 @@
                     <div x-html="labelHtml(choice)"></div>
                 </div>
             </template>
-            <template x-if="!isSearching && filteredChoices.length === 0 && searchQuery.length > 0">
+            <div
+                class="py-2 px-3 text-center text-muted small border-top"
+                x-show="!isSearching && (hasMoreChoices || isLoadingMoreChoices)"
+            >
+                <span x-show="isLoadingMoreChoices">Loading more...</span>
+                <button
+                    type="button"
+                    class="btn btn-link btn-sm p-0 text-decoration-none"
+                    data-load-more-choices
+                    x-show="!isLoadingMoreChoices && hasMoreChoices"
+                    @click.stop="loadMoreChoices()"
+                >
+                    Load more
+                </button>
+            </div>
+            <template x-if="!isSearching && !hasMoreChoices && !isLoadingMoreChoices && filteredChoices.length === 0 && searchQuery.length > 0">
                 <div class="py-3 px-3 text-center text-muted">
                     No results found
                 </div>
             </template>
             <div
                 class="py-3 px-3 text-center text-muted"
-                x-show="isSearchable && !isSearching && filteredChoices.length === 0 && searchQuery.length === 0"
+                x-show="isSearchable && !isSearching && !hasMoreChoices && !isLoadingMoreChoices && filteredChoices.length === 0 && searchQuery.length === 0"
             >
                 Start typing to search
             </div>

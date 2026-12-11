@@ -65,6 +65,7 @@
             aria-multiselectable="true"
             class="overflow-auto"
             style="max-height: {{ max_height|default:'18rem' }};"
+            @scroll.passive="onDropdownScroll($event)"
         >
             <div
                 class="p-3 text-center text-body-secondary"
@@ -103,14 +104,29 @@
                 </button>
             </template>
             <div
+                class="p-2 text-center text-body-secondary small border-top"
+                x-show="!isSearching && (hasMoreChoices || isLoadingMoreChoices)"
+            >
+                <span x-show="isLoadingMoreChoices">Loading more...</span>
+                <button
+                    type="button"
+                    class="btn btn-link btn-sm p-0 text-decoration-none"
+                    data-load-more-choices
+                    x-show="!isLoadingMoreChoices && hasMoreChoices"
+                    @click.stop="loadMoreChoices()"
+                >
+                    Load more
+                </button>
+            </div>
+            <div
                 class="p-3 text-center text-body-secondary"
-                x-show="!isSearching && filteredChoices.length === 0 && (!isSearchable || search.length > 0)"
+                x-show="!isSearching && !hasMoreChoices && !isLoadingMoreChoices && filteredChoices.length === 0 && (!isSearchable || search.length > 0)"
             >
                 No available choices
             </div>
             <div
                 class="p-3 text-center text-body-secondary"
-                x-show="isSearchable && !isSearching && filteredChoices.length === 0 && search.length === 0"
+                x-show="isSearchable && !isSearching && !hasMoreChoices && !isLoadingMoreChoices && filteredChoices.length === 0 && search.length === 0"
             >
                 Start typing to search
             </div>
