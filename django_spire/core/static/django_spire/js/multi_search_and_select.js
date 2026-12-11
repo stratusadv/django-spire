@@ -7,7 +7,8 @@ document.addEventListener('alpine:init', () => {
      * `addChoice(value)` and `removeChoice(value)`. It may also have `disabled`,
      * `disabled_choices`, `hasErrors` and `choiceLabelHtml(choice)`, and, for
      * choices searched on the server, `choices_searchable`,
-     * `isSearchingChoices`, `searchChoices(text)` and `clearSearch()`. A Glue
+     * `isSearchingChoices`, `hasMoreChoices`, `isLoadingMoreChoices`,
+     * `searchChoices(text)`, `loadMoreChoices()` and `clearSearch()`. A Glue
      * form field is a source; `Spire.widget.choiceSource()` builds one over any value.
      */
     Alpine.data('multiSearchAndSelect', (source) => ({
@@ -53,6 +54,14 @@ document.addEventListener('alpine:init', () => {
             return Boolean(source?.isSearchingChoices);
         },
 
+        get hasMoreChoices() {
+            return Boolean(source?.hasMoreChoices);
+        },
+
+        get isLoadingMoreChoices() {
+            return Boolean(source?.isLoadingMoreChoices);
+        },
+
         get filteredChoices() {
             if (this.isSearchable && this.isSearching) return [];
 
@@ -84,7 +93,10 @@ document.addEventListener('alpine:init', () => {
             source.clearSearch?.();
             this.isOpen = true;
             this.syncActiveIndex();
-            this.$nextTick(() => this.$refs.searchInput?.focus());
+            this.$nextTick(() => {
+                this.resetDropdownScroll();
+                this.$refs.searchInput?.focus();
+            });
         },
 
         isChoiceDisabled(choice) {
@@ -110,9 +122,13 @@ document.addEventListener('alpine:init', () => {
 
         addChoice(choice) {
             if (!choice || this.isChoiceDisabled(choice)) return;
+            const hadSearch = this.search.length > 0;
             source.addChoice(choice.value);
             this.search = '';
             source.clearSearch?.();
+            if (hadSearch) {
+                this.resetDropdownScroll();
+            }
             this.dispatchValueEvents(this.$refs.trigger);
             this.$nextTick(() => this.$refs.searchInput?.focus());
         },
@@ -180,9 +196,15 @@ document.addEventListener('alpine:init', () => {
             this.toggleActive();
         },
 
+        async loadMoreChoices() {
+            if (!this.hasMoreChoices || this.isLoadingMoreChoices) return;
+            await source?.loadMoreChoices?.();
+        },
+
         async searchChoices() {
             if (!this.isSearchable) return;
             this.activeIndex = -1;
+            this.resetDropdownScroll();
             await source.searchChoices(this.search.trim());
             if (this.activeIndex < 0) {
                 this.syncActiveIndex();

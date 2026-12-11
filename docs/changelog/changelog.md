@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.9.0 - December 11, 2026
+
+### Added
+
+- **Infinite scrolling for Glue choice widgets.**
+  `search_and_select` and `multi_search_and_select` widgets (and their
+  shared `dropdown_widget.js` helper) now load additional choice pages as the
+  dropdown scrolls near the bottom via `django-glue` 1.7.0's
+  `loadMoreChoices()`, `hasMoreChoices`, and `isLoadingMoreChoices` for both
+  unfiltered and searched lists.
+
+### Changed
+
+- **Python 3.12+, Django 6.1.4, and `django-glue` 1.7.0.**
+  - Upgraded the minimum supported Python version to `3.12+` across
+    `.github/workflows/ci.yml`, `pyproject.toml`, and the SCSS customization
+    guide.
+  - Updated pinned dependencies to `django==6.1.4` and `django-glue==1.7.0`.
+
 ## v1.8.1 - December 1, 2026
 
 ### Fixed
