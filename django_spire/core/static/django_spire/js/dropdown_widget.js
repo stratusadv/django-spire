@@ -105,6 +105,21 @@ Spire.widget.dropdown = {
             items?.[this.activeIndex]?.scrollIntoView?.({block: 'nearest'});
         });
     },
+
+    onDropdownScroll(event) {
+        const element = event?.target || this.$refs.dropdown;
+        if (!element || !this.hasMoreChoices || this.isLoadingMoreChoices || this.isSearching) return;
+        const remaining = element.scrollHeight - element.scrollTop - element.clientHeight;
+        if (remaining <= 48) {
+            this.loadMoreChoices();
+        }
+    },
+
+    resetDropdownScroll() {
+        if (this.$refs.dropdown) {
+            this.$refs.dropdown.scrollTop = 0;
+        }
+    },
 };
 
 document.addEventListener('alpine:init', () => {

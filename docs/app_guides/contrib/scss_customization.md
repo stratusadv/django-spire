@@ -159,6 +159,6 @@ Even if you don't use Django Spire's compiled CSS, you can reference the SCSS so
 
 ## Requirements
 
-- Python 3.11+
+- Python 3.12+
 - `libsass` (included as a dependency of django-spire)
 - No Node.js or npm required for compilation

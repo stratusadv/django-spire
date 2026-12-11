@@ -228,3 +228,32 @@ class GlueChoiceWidgetTemplateTestCase(SimpleTestCase):
 
         assert 'bg-body' in html
         assert 'bg-white' not in html
+
+    def test_dropdown_choice_widgets_wire_infinite_scroll(self) -> None:
+        single_html = render_to_string(
+            'django_spire/widget/search_and_select_widget.html',
+            {'source': 'field'},
+        )
+        multi_html = render_to_string(
+            'django_spire/widget/multi_search_and_select_widget.html',
+            {'source': 'field'},
+        )
+        dropdown_js = _core_js('dropdown_widget.js')
+        search_js = _core_js('search_and_select.js')
+        multi_js = _core_js('multi_search_and_select.js')
+
+        assert 'onDropdownScroll' in dropdown_js
+        assert 'resetDropdownScroll' in dropdown_js
+
+        for html in (single_html, multi_html):
+            assert '@scroll.passive="onDropdownScroll($event)"' in html
+            assert 'data-load-more-choices' in html
+            assert 'loadMoreChoices()' in html
+            assert 'hasMoreChoices' in html
+            assert 'isLoadingMoreChoices' in html
+            assert 'Loading more...' in html
+
+        for js in (search_js, multi_js):
+            assert 'source?.hasMoreChoices' in js
+            assert 'source?.isLoadingMoreChoices' in js
+            assert 'source?.loadMoreChoices?.()' in js

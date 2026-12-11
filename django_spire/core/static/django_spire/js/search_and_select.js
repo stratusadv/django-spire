@@ -7,7 +7,8 @@ document.addEventListener('alpine:init', () => {
      * that is read and set. It may also have `disabled`, `hasErrors`,
      * `choiceLabelHtml(choice)` and `choiceLabelText(choice)`, and, for choices
      * searched on the server, `choices_searchable`, `isSearchingChoices`,
-     * `searchChoices(text)` and `clearSearch()`. A Glue form field is a source.
+     * `hasMoreChoices`, `isLoadingMoreChoices`, `searchChoices(text)`,
+     * `loadMoreChoices()` and `clearSearch()`. A Glue form field is a source.
      */
     Alpine.data('searchAndSelect', (source, getActionChoices = () => []) => ({
         ...Spire.widget.dropdown,
@@ -74,6 +75,14 @@ document.addEventListener('alpine:init', () => {
             return Boolean(source?.isSearchingChoices);
         },
 
+        get hasMoreChoices() {
+            return Boolean(source?.hasMoreChoices);
+        },
+
+        get isLoadingMoreChoices() {
+            return Boolean(source?.isLoadingMoreChoices);
+        },
+
         labelHtml(choice) {
             return source?.choiceLabelHtml
                 ? source.choiceLabelHtml(choice)
@@ -102,7 +111,10 @@ document.addEventListener('alpine:init', () => {
             this.positionDropdown(this.$refs.selectedInput);
             this.showDropdown = true;
             this.syncActiveIndex();
-            this.$nextTick(() => this.$refs.searchInput?.focus());
+            this.$nextTick(() => {
+                this.resetDropdownScroll();
+                this.$refs.searchInput?.focus();
+            });
         },
 
         get filteredChoices() {
@@ -125,9 +137,15 @@ document.addEventListener('alpine:init', () => {
             source.clearSearch?.();
         },
 
+        async loadMoreChoices() {
+            if (!this.hasMoreChoices || this.isLoadingMoreChoices) return;
+            await source?.loadMoreChoices?.();
+        },
+
         async searchChoices() {
             if (!this.isSearchable) return;
             this.activeIndex = -1;
+            this.resetDropdownScroll();
             await source.searchChoices(this.searchQuery.trim());
             if (this.activeIndex < 0) {
                 this.syncActiveIndex();
